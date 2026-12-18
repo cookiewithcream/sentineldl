@@ -1,0 +1,21 @@
+Ticket 48213 - customer reported a failed payment on the checkout page.
+
+Customer: Nour El-Sayed
+National ID: 30105211234567
+Phone: +20 100 234 5678
+Email: nour.elsayed@example.com
+Address: 14 El Nasr St., Apt 7B, Cairo
+
+She tried card 4539 8712 3456 7895 twice and both attempts were declined.
+The payment gateway at 10.14.22.7 returned a timeout, and our monitoring
+flagged 192.168.4.21 as unreachable since 3 am.
+
+Bank transfer details on file: EG380019000500000000263180002
+Account holder: Nour El-Sayed
+
+Engineering note: the staging key sk_live_4f9aQ2xLm8ZpR3tYb7Nc1Vw0 was
+pasted into the test script by mistake, and the shared mailbox password
+Tr0ub4dor&3 appears in the log. Please rotate both before the release.
+
+Thanks for the quick reply. The meeting moved to Monday at 10:00 in room 4B,
+and the invoice total is 1,240 EGP for this quarter.

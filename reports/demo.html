@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SentinelDL · Sensitive Data Leakage Detection</title>
+<style>
+    :root { --ink:#12161c; --muted:#5b6674; --line:#e3e7ee; --bg:#f6f8fb; }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink);
+           font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+           line-height:1.55; }
+    header { background:#0f1b2d; color:#fff; padding:30px 32px 56px; }
+    header .kicker { font-size:12px; letter-spacing:.16em; text-transform:uppercase;
+                      color:#8fb3ff; }
+    header h1 { margin:6px 0 4px; font-size:26px; font-weight:650; }
+    header p { margin:0; color:#b9c6d8; font-size:14px; }
+    main { max-width:1080px; margin:0 auto; padding:24px 20px 60px; }
+    .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+              gap:12px; margin:-38px 0 24px; }
+    .card { background:#fff; border:1px solid var(--line); border-radius:10px;
+             padding:14px 16px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+    .card .label { font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+                    color:var(--muted); }
+    .card .value { font-size:22px; font-weight:650; margin-top:2px; }
+    section { background:#fff; border:1px solid var(--line); border-radius:10px;
+               padding:20px 22px; margin-bottom:18px; }
+    h2 { font-size:15px; letter-spacing:.02em; margin:0 0 12px; }
+    .doc { white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+            font-size:13px; line-height:1.75; }
+    .legend { display:flex; flex-wrap:wrap; gap:10px; margin-top:14px; font-size:12px;
+               color:var(--muted); }
+    .legend span { display:inline-flex; align-items:center; gap:6px; }
+    .legend i { width:10px; height:10px; border-radius:2px; display:inline-block; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); }
+    th { font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+    td.num { font-variant-numeric:tabular-nums; }
+    code { font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:12.5px; }
+    .bar { height:6px; background:#eef1f6; border-radius:3px; overflow:hidden; }
+    .bar > div { height:100%; background:#2f6fed; }
+    footer { text-align:center; color:var(--muted); font-size:12px; padding:10px 0 0; }
+    </style>
+</head>
+<body>
+<header>
+  <div class="kicker">Sensitive Data Leakage Detection</div>
+  <h1>SentinelDL</h1>
+  <p>Deep-learning detection of sensitive data in free text &middot; report generated
+     18 Dec 2026, 02:43</p>
+</header>
+<main>
+  <div class="cards">
+    <div class="card"><div class="label">spans found</div><div class="value">13</div></div>
+    <div class="card"><div class="label">entity types</div><div class="value">10</div></div>
+    <div class="card"><div class="label">characters scanned</div><div class="value">854</div></div>
+    <div class="card"><div class="label">model parameters</div><div class="value">171,349</div></div>
+  </div>
+
+  <section>
+    <h2>Source document &mdash; sample_document.txt</h2>
+    <div class="doc">Ticket 48213 - customer reported a failed payment on the checkout page.
+
+Customer: <mark class="t-person" title="PERSON · confidence 1.00">Nour El-Sayed
+National</mark> ID: <mark class="t-national-id" title="NATIONAL_ID · confidence 0.98">30105211234567</mark>
+Phone: <mark class="t-phone" title="PHONE · confidence 0.95">+20 100 234 5678</mark>
+Email: <mark class="t-email" title="EMAIL · confidence 1.00">nour.elsayed@example.com</mark>
+Address: <mark class="t-address" title="ADDRESS · confidence 1.00">14 El Nasr St., Apt 7B, Cairo</mark>
+
+She tried card <mark class="t-credit-card" title="CREDIT_CARD · confidence 0.98">4539 8712 3456 7895</mark> twice and both attempts were declined.
+The payment gateway at <mark class="t-ip" title="IP · confidence 1.00">10.14.22.7</mark> returned a timeout, and our monitoring
+flagged <mark class="t-ip" title="IP · confidence 1.00">192.168.4.21</mark> as unreachable since 3 am.
+
+Bank transfer details on file: <mark class="t-iban" title="IBAN · confidence 0.99">EG380019000500000000263180002</mark>
+Account holder: <mark class="t-person" title="PERSON · confidence 1.00">Nour El-Sayed</mark>
+
+<mark class="t-person" title="PERSON · confidence 0.92">Engineering</mark> note: the staging key <mark class="t-api-key" title="API_KEY · confidence 1.00">sk_live_4f9aQ2xLm8ZpR3tYb7Nc1Vw0</mark> was
+pasted into the test script by mistake, and the shared mailbox password
+<mark class="t-password" title="PASSWORD · confidence 0.99">Tr0ub4dor&amp;3</mark> appears in the log. Please rotate both before the release.
+
+Thanks for the quick reply. The meeting moved to Monday at 10:00 in room 4B,
+and the invoice total is 1,240 EGP for this quarter.
+</div>
+    <div class="legend"><span><i style='background:#827717'></i>ADDRESS</span><span><i style='background:#ad1457'></i>API_KEY</span><span><i style='background:#c62828'></i>CREDIT_CARD</span><span><i style='background:#2f6fed'></i>EMAIL</span><span><i style='background:#6a1b9a'></i>IBAN</span><span><i style='background:#00838f'></i>IP</span><span><i style='background:#ef6c00'></i>NATIONAL_ID</span><span><i style='background:#5d4037'></i>PASSWORD</span><span><i style='background:#1565c0'></i>PERSON</span><span><i style='background:#0f9d58'></i>PHONE</span></div>
+  </section>
+
+  <section>
+    <h2>Detected spans</h2>
+    <table>
+      <thead><tr><th>Type</th><th>Start</th><th>End</th><th>Confidence</th><th>Value</th></tr></thead>
+      <tbody><tr><td><code>PERSON</code></td><td class='num'>83</td><td class='num'>105</td><td class='num'>1.00</td><td>Nour El-Sayed
+National</td></tr><tr><td><code>NATIONAL_ID</code></td><td class='num'>110</td><td class='num'>124</td><td class='num'>0.98</td><td>30105211234567</td></tr><tr><td><code>PHONE</code></td><td class='num'>132</td><td class='num'>148</td><td class='num'>0.95</td><td>+20 100 234 5678</td></tr><tr><td><code>EMAIL</code></td><td class='num'>156</td><td class='num'>180</td><td class='num'>1.00</td><td>nour.elsayed@example.com</td></tr><tr><td><code>ADDRESS</code></td><td class='num'>190</td><td class='num'>219</td><td class='num'>1.00</td><td>14 El Nasr St., Apt 7B, Cairo</td></tr><tr><td><code>CREDIT_CARD</code></td><td class='num'>236</td><td class='num'>255</td><td class='num'>0.98</td><td>4539 8712 3456 7895</td></tr><tr><td><code>IP</code></td><td class='num'>318</td><td class='num'>328</td><td class='num'>1.00</td><td>10.14.22.7</td></tr><tr><td><code>IP</code></td><td class='num'>376</td><td class='num'>388</td><td class='num'>1.00</td><td>192.168.4.21</td></tr><tr><td><code>IBAN</code></td><td class='num'>448</td><td class='num'>477</td><td class='num'>0.99</td><td>EG380019000500000000263180002</td></tr><tr><td><code>PERSON</code></td><td class='num'>494</td><td class='num'>507</td><td class='num'>1.00</td><td>Nour El-Sayed</td></tr><tr><td><code>PERSON</code></td><td class='num'>509</td><td class='num'>520</td><td class='num'>0.92</td><td>Engineering</td></tr><tr><td><code>API_KEY</code></td><td class='num'>543</td><td class='num'>575</td><td class='num'>1.00</td><td>sk_live_4f9aQ2xLm8ZpR3tYb7Nc1Vw0</td></tr><tr><td><code>PASSWORD</code></td><td class='num'>652</td><td class='num'>663</td><td class='num'>0.99</td><td>Tr0ub4dor&amp;3</td></tr></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Redacted output</h2>
+    <div class="doc">Ticket 48213 - customer reported a failed payment on the checkout page.
+
+Customer: [PERSON] ID: [NATIONAL_ID]
+Phone: [PHONE]
+Email: [EMAIL]
+Address: [ADDRESS]
+
+She tried card [CREDIT_CARD] twice and both attempts were declined.
+The payment gateway at [IP] returned a timeout, and our monitoring
+flagged [IP] as unreachable since 3 am.
+
+Bank transfer details on file: [IBAN]
+Account holder: [PERSON]
+
+[PERSON] note: the staging key [API_KEY] was
+pasted into the test script by mistake, and the shared mailbox password
+[PASSWORD] appears in the log. Please rotate both before the release.
+
+Thanks for the quick reply. The meeting moved to Monday at 10:00 in room 4B,
+and the invoice total is 1,240 EGP for this quarter.
+</div>
+  </section>
+
+  <section>
+    <h2>Spans by type</h2>
+    <table><tbody><tr><td><code>PERSON</code></td><td class='num'>3</td></tr><tr><td><code>IP</code></td><td class='num'>2</td></tr><tr><td><code>ADDRESS</code></td><td class='num'>1</td></tr><tr><td><code>API_KEY</code></td><td class='num'>1</td></tr><tr><td><code>CREDIT_CARD</code></td><td class='num'>1</td></tr><tr><td><code>EMAIL</code></td><td class='num'>1</td></tr><tr><td><code>IBAN</code></td><td class='num'>1</td></tr><tr><td><code>NATIONAL_ID</code></td><td class='num'>1</td></tr><tr><td><code>PASSWORD</code></td><td class='num'>1</td></tr><tr><td><code>PHONE</code></td><td class='num'>1</td></tr></tbody></table>
+  </section>
+  
+        <section>
+          <h2>Held-out test performance (exact span match)</h2>
+          <table>
+            <thead><tr><th>Entity</th><th>Precision</th><th>Recall</th><th>F1</th><th></th></tr></thead>
+            <tbody><tr><td><code>EMAIL</code></td><td class='num'>1.000</td><td class='num'>1.000</td><td class='num'>1.000</td><td><div class='bar'><div style='width:100%'></div></div></td></tr><tr><td><code>PHONE</code></td><td class='num'>0.947</td><td class='num'>1.000</td><td class='num'>0.973</td><td><div class='bar'><div style='width:97%'></div></div></td></tr><tr><td><code>CREDIT_CARD</code></td><td class='num'>1.000</td><td class='num'>0.922</td><td class='num'>0.960</td><td><div class='bar'><div style='width:96%'></div></div></td></tr><tr><td><code>IBAN</code></td><td class='num'>1.000</td><td class='num'>1.000</td><td class='num'>1.000</td><td><div class='bar'><div style='width:100%'></div></div></td></tr><tr><td><code>NATIONAL_ID</code></td><td class='num'>1.000</td><td class='num'>1.000</td><td class='num'>1.000</td><td><div class='bar'><div style='width:100%'></div></div></td></tr><tr><td><code>IP</code></td><td class='num'>1.000</td><td class='num'>1.000</td><td class='num'>1.000</td><td><div class='bar'><div style='width:100%'></div></div></td></tr><tr><td><code>API_KEY</code></td><td class='num'>1.000</td><td class='num'>1.000</td><td class='num'>1.000</td><td><div class='bar'><div style='width:100%'></div></div></td></tr><tr><td><code>PASSWORD</code></td><td class='num'>0.904</td><td class='num'>0.884</td><td class='num'>0.894</td><td><div class='bar'><div style='width:89%'></div></div></td></tr><tr><td><code>PERSON</code></td><td class='num'>0.717</td><td class='num'>0.859</td><td class='num'>0.782</td><td><div class='bar'><div style='width:78%'></div></div></td></tr><tr><td><code>ADDRESS</code></td><td class='num'>0.994</td><td class='num'>0.994</td><td class='num'>0.994</td><td><div class='bar'><div style='width:99%'></div></div></td></tr></tbody>
+          </table>
+          <p style="color:var(--muted);font-size:12.5px;margin:10px 0 0">
+            Micro precision 0.922, recall 0.956,
+            F1 0.938 over 800 documents
+            the model never saw during training.
+          </p>
+        </section>
+  <footer>Generated locally by SentinelDL &middot; detection mode: model+patterns</footer>
+</main>
+</body>
+</html>

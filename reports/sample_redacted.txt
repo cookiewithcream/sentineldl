@@ -1,0 +1,20 @@
+Ticket 48213 - customer reported a failed payment on the checkout page.
+
+Customer: [PERSON] ID: [NATIONAL_ID]
+Phone: [PHONE]
+Email: [EMAIL]
+Address: [ADDRESS]
+
+She tried card [CREDIT_CARD] twice and both attempts were declined.
+The payment gateway at [IP] returned a timeout, and our monitoring
+flagged [IP] as unreachable since 3 am.
+
+Bank transfer details on file: [IBAN]
+Account holder: [PERSON]
+
+[PERSON] note: the staging key [API_KEY] was
+pasted into the test script by mistake, and the shared mailbox password
+[PASSWORD] appears in the log. Please rotate both before the release.
+
+Thanks for the quick reply. The meeting moved to Monday at 10:00 in room 4B,
+and the invoice total is 1,240 EGP for this quarter.

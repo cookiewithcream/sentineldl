@@ -1,0 +1,126 @@
+{
+  "text": "Ticket 48213 - customer reported a failed payment on the checkout page.\n\nCustomer: Nour El-Sayed\nNational ID: 30105211234567\nPhone: +20 100 234 5678\nEmail: nour.elsayed@example.com\nAddress: 14 El Nasr St., Apt 7B, Cairo\n\nShe tried card 4539 8712 3456 7895 twice and both attempts were declined.\nThe payment gateway at 10.14.22.7 returned a timeout, and our monitoring\nflagged 192.168.4.21 as unreachable since 3 am.\n\nBank transfer details on file: EG380019000500000000263180002\nAccount holder: Nour El-Sayed\n\nEngineering note: the staging key sk_live_4f9aQ2xLm8ZpR3tYb7Nc1Vw0 was\npasted into the test script by mistake, and the shared mailbox password\nTr0ub4dor&3 appears in the log. Please rotate both before the release.\n\nThanks for the quick reply. The meeting moved to Monday at 10:00 in room 4B,\nand the invoice total is 1,240 EGP for this quarter.\n",
+  "n_spans": 13,
+  "spans": [
+    {
+      "start": 83,
+      "end": 105,
+      "type": "PERSON",
+      "confidence": 0.9954,
+      "source": "model",
+      "text": "Nour El-Sayed\nNational"
+    },
+    {
+      "start": 110,
+      "end": 124,
+      "type": "NATIONAL_ID",
+      "confidence": 0.978,
+      "source": "model",
+      "text": "30105211234567"
+    },
+    {
+      "start": 132,
+      "end": 148,
+      "type": "PHONE",
+      "confidence": 0.9457,
+      "source": "model",
+      "text": "+20 100 234 5678"
+    },
+    {
+      "start": 156,
+      "end": 180,
+      "type": "EMAIL",
+      "confidence": 0.9955,
+      "source": "pattern+model",
+      "text": "nour.elsayed@example.com"
+    },
+    {
+      "start": 190,
+      "end": 219,
+      "type": "ADDRESS",
+      "confidence": 0.9978,
+      "source": "model",
+      "text": "14 El Nasr St., Apt 7B, Cairo"
+    },
+    {
+      "start": 236,
+      "end": 255,
+      "type": "CREDIT_CARD",
+      "confidence": 0.9776,
+      "source": "pattern+model",
+      "text": "4539 8712 3456 7895"
+    },
+    {
+      "start": 318,
+      "end": 328,
+      "type": "IP",
+      "confidence": 0.9973,
+      "source": "pattern+model",
+      "text": "10.14.22.7"
+    },
+    {
+      "start": 376,
+      "end": 388,
+      "type": "IP",
+      "confidence": 0.9982,
+      "source": "pattern+model",
+      "text": "192.168.4.21"
+    },
+    {
+      "start": 448,
+      "end": 477,
+      "type": "IBAN",
+      "confidence": 0.99,
+      "rule": "iban_mod97",
+      "source": "pattern",
+      "text": "EG380019000500000000263180002"
+    },
+    {
+      "start": 494,
+      "end": 507,
+      "type": "PERSON",
+      "confidence": 0.9989,
+      "source": "model",
+      "text": "Nour El-Sayed"
+    },
+    {
+      "start": 509,
+      "end": 520,
+      "type": "PERSON",
+      "confidence": 0.9166,
+      "source": "model",
+      "text": "Engineering"
+    },
+    {
+      "start": 543,
+      "end": 575,
+      "type": "API_KEY",
+      "confidence": 0.9997,
+      "source": "pattern+model",
+      "text": "sk_live_4f9aQ2xLm8ZpR3tYb7Nc1Vw0"
+    },
+    {
+      "start": 652,
+      "end": 663,
+      "type": "PASSWORD",
+      "confidence": 0.9921,
+      "source": "model",
+      "text": "Tr0ub4dor&3"
+    }
+  ],
+  "by_type": {
+    "ADDRESS": 1,
+    "API_KEY": 1,
+    "CREDIT_CARD": 1,
+    "EMAIL": 1,
+    "IBAN": 1,
+    "IP": 2,
+    "NATIONAL_ID": 1,
+    "PASSWORD": 1,
+    "PERSON": 3,
+    "PHONE": 1
+  },
+  "redacted": "Ticket 48213 - customer reported a failed payment on the checkout page.\n\nCustomer: [PERSON] ID: [NATIONAL_ID]\nPhone: [PHONE]\nEmail: [EMAIL]\nAddress: [ADDRESS]\n\nShe tried card [CREDIT_CARD] twice and both attempts were declined.\nThe payment gateway at [IP] returned a timeout, and our monitoring\nflagged [IP] as unreachable since 3 am.\n\nBank transfer details on file: [IBAN]\nAccount holder: [PERSON]\n\n[PERSON] note: the staging key [API_KEY] was\npasted into the test script by mistake, and the shared mailbox password\n[PASSWORD] appears in the log. Please rotate both before the release.\n\nThanks for the quick reply. The meeting moved to Monday at 10:00 in room 4B,\nand the invoice total is 1,240 EGP for this quarter.\n",
+  "mode": "model+patterns",
+  "source": "samples/sample_document.txt"
+}

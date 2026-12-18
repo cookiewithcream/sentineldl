@@ -1,0 +1,265 @@
+{
+  "generated_at": "2026-12-18T00:43:10+00:00",
+  "test_documents": 800,
+  "model_only": {
+    "per_type": [
+      {
+        "type": "EMAIL",
+        "tp": 203,
+        "fp": 12,
+        "fn": 1,
+        "support": 204,
+        "precision": 0.9441860465116279,
+        "recall": 0.9950980392156863,
+        "f1": 0.9689737470167064
+      },
+      {
+        "type": "PHONE",
+        "tp": 161,
+        "fp": 45,
+        "fn": 0,
+        "support": 161,
+        "precision": 0.7815533980582524,
+        "recall": 1.0,
+        "f1": 0.8773841961852862
+      },
+      {
+        "type": "CREDIT_CARD",
+        "tp": 30,
+        "fp": 13,
+        "fn": 86,
+        "support": 116,
+        "precision": 0.6976744186046512,
+        "recall": 0.25862068965517243,
+        "f1": 0.3773584905660377
+      },
+      {
+        "type": "IBAN",
+        "tp": 103,
+        "fp": 0,
+        "fn": 0,
+        "support": 103,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "NATIONAL_ID",
+        "tp": 105,
+        "fp": 13,
+        "fn": 0,
+        "support": 105,
+        "precision": 0.8898305084745762,
+        "recall": 1.0,
+        "f1": 0.9417040358744395
+      },
+      {
+        "type": "IP",
+        "tp": 154,
+        "fp": 0,
+        "fn": 0,
+        "support": 154,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "API_KEY",
+        "tp": 131,
+        "fp": 68,
+        "fn": 0,
+        "support": 131,
+        "precision": 0.6582914572864321,
+        "recall": 1.0,
+        "f1": 0.793939393939394
+      },
+      {
+        "type": "PASSWORD",
+        "tp": 90,
+        "fp": 77,
+        "fn": 48,
+        "support": 138,
+        "precision": 0.5389221556886228,
+        "recall": 0.6521739130434783,
+        "f1": 0.5901639344262295
+      },
+      {
+        "type": "PERSON",
+        "tp": 269,
+        "fp": 106,
+        "fn": 44,
+        "support": 313,
+        "precision": 0.7173333333333334,
+        "recall": 0.8594249201277955,
+        "f1": 0.7819767441860466
+      },
+      {
+        "type": "ADDRESS",
+        "tp": 160,
+        "fp": 2,
+        "fn": 1,
+        "support": 161,
+        "precision": 0.9876543209876543,
+        "recall": 0.9937888198757764,
+        "f1": 0.9907120743034055
+      }
+    ],
+    "micro": {
+      "precision": 0.8071182548794489,
+      "recall": 0.8865069356872636,
+      "f1": 0.844951923076923,
+      "tp": 1406,
+      "fp": 336,
+      "fn": 180
+    },
+    "macro_f1": 0.8322212616497545
+  },
+  "model_plus_rules": {
+    "per_type": [
+      {
+        "type": "EMAIL",
+        "tp": 204,
+        "fp": 0,
+        "fn": 0,
+        "support": 204,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "PHONE",
+        "tp": 161,
+        "fp": 9,
+        "fn": 0,
+        "support": 161,
+        "precision": 0.9470588235294117,
+        "recall": 1.0,
+        "f1": 0.972809667673716
+      },
+      {
+        "type": "CREDIT_CARD",
+        "tp": 107,
+        "fp": 0,
+        "fn": 9,
+        "support": 116,
+        "precision": 1.0,
+        "recall": 0.9224137931034483,
+        "f1": 0.9596412556053812
+      },
+      {
+        "type": "IBAN",
+        "tp": 103,
+        "fp": 0,
+        "fn": 0,
+        "support": 103,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "NATIONAL_ID",
+        "tp": 105,
+        "fp": 0,
+        "fn": 0,
+        "support": 105,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "IP",
+        "tp": 154,
+        "fp": 0,
+        "fn": 0,
+        "support": 154,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "API_KEY",
+        "tp": 131,
+        "fp": 0,
+        "fn": 0,
+        "support": 131,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "type": "PASSWORD",
+        "tp": 122,
+        "fp": 13,
+        "fn": 16,
+        "support": 138,
+        "precision": 0.9037037037037037,
+        "recall": 0.8840579710144928,
+        "f1": 0.8937728937728937
+      },
+      {
+        "type": "PERSON",
+        "tp": 269,
+        "fp": 106,
+        "fn": 44,
+        "support": 313,
+        "precision": 0.7173333333333334,
+        "recall": 0.8594249201277955,
+        "f1": 0.7819767441860466
+      },
+      {
+        "type": "ADDRESS",
+        "tp": 160,
+        "fp": 1,
+        "fn": 1,
+        "support": 161,
+        "precision": 0.9937888198757764,
+        "recall": 0.9937888198757764,
+        "f1": 0.9937888198757764
+      }
+    ],
+    "micro": {
+      "precision": 0.921580547112462,
+      "recall": 0.9558638083228247,
+      "f1": 0.9384091612503868,
+      "tp": 1516,
+      "fp": 129,
+      "fn": 70
+    },
+    "macro_f1": 0.9601989381113814
+  },
+  "confusion": {
+    "labels": [
+      "EMAIL",
+      "PHONE",
+      "CREDIT_CARD",
+      "IBAN",
+      "NATIONAL_ID",
+      "IP",
+      "API_KEY",
+      "PASSWORD",
+      "PERSON",
+      "ADDRESS",
+      "MISSED",
+      "SPURIOUS"
+    ],
+    "counts": {
+      "ADDRESS->ADDRESS": 161,
+      "API_KEY->API_KEY": 131,
+      "CREDIT_CARD->CREDIT_CARD": 107,
+      "CREDIT_CARD->PHONE": 9,
+      "EMAIL->EMAIL": 204,
+      "IBAN->IBAN": 103,
+      "IP->IP": 154,
+      "NATIONAL_ID->NATIONAL_ID": 105,
+      "PASSWORD->MISSED": 12,
+      "PASSWORD->PASSWORD": 126,
+      "PERSON->PERSON": 313,
+      "PHONE->PHONE": 161,
+      "SPURIOUS->PASSWORD": 9,
+      "SPURIOUS->PERSON": 62
+    }
+  },
+  "n_parameters": 171349,
+  "best_epoch": 3,
+  "training_seconds": 98.82
+}
